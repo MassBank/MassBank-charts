@@ -2,6 +2,37 @@ apiVersion: v1
 entries:
   massbank:
   - apiVersion: v2
+    created: "2026-12-02T14:43:45.066683085Z"
+    dependencies:
+    - name: massbank-data
+      repository: https://massbank.github.io/MassBank-charts
+      version: 2026.11.1
+    - name: postgres
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.21.2
+    - name: massbank-api
+      repository: https://massbank.github.io/MassBank-charts
+      version: 2026.12.0
+    - name: massbank-export-api
+      repository: https://massbank.github.io/MassBank-charts
+      version: 2.8.0
+    - name: massbank-frontend
+      repository: https://massbank.github.io/MassBank-charts
+      version: 2026.12.0
+    - name: massbank-similarity-api
+      repository: https://massbank.github.io/MassBank-charts
+      version: 2.0.1
+    - name: massbank-dbtool
+      repository: https://massbank.github.io/MassBank-charts
+      version: 2026.12.0
+    description: A umbrella chart for MassBank
+    digest: 2b7055d5841fbc96299eb85f4514c0f49abc0d9a96b9898909ffe06283bbcfce
+    name: massbank
+    type: application
+    urls:
+    - https://github.com/MassBank/MassBank-charts/releases/download/massbank-0.1.26/massbank-0.1.26.tgz
+    version: 0.1.26
+  - apiVersion: v2
     created: "2026-11-23T09:18:23.587163369Z"
     dependencies:
     - name: massbank-data
@@ -1892,4 +1923,4 @@ entries:
     urls:
     - https://github.com/MassBank/MassBank-charts/releases/download/massbank-similarity-api-0.1.0/massbank-similarity-api-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-02T14:32:19.36765065Z"
+generated: "2026-12-02T14:43:45.066795313Z"
