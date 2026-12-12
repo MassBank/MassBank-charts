@@ -2,6 +2,41 @@ apiVersion: v1
 entries:
   massbank:
   - apiVersion: v2
+    created: "2026-12-12T21:36:12.92106437Z"
+    dependencies:
+    - name: massbank-data
+      repository: https://massbank.github.io/MassBank-charts
+      version: 2026.11.1
+    - name: postgres
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.21.2
+    - name: massbank-api
+      repository: https://massbank.github.io/MassBank-charts
+      version: 2026.12.0
+    - name: massbank-export-api
+      repository: https://massbank.github.io/MassBank-charts
+      version: 2.8.0
+    - name: massbank-frontend
+      repository: https://massbank.github.io/MassBank-charts
+      version: 2026.12.0
+    - name: massbank-similarity-api
+      repository: https://massbank.github.io/MassBank-charts
+      version: 2.0.1
+    - name: massbank-dbtool
+      repository: https://massbank.github.io/MassBank-charts
+      version: 2026.12.0
+    - condition: massbank-submission-portal.enabled
+      name: massbank-submission-portal
+      repository: https://massbank.github.io/MassBank-charts
+      version: 0.1.0
+    description: A umbrella chart for MassBank
+    digest: 97e305e25ba5a6016d8f0240d5837df7f3a5bb7fa263b85c98df28e67ca8f701
+    name: massbank
+    type: application
+    urls:
+    - https://github.com/MassBank/MassBank-charts/releases/download/massbank-0.1.27/massbank-0.1.27.tgz
+    version: 0.1.27
+  - apiVersion: v2
     created: "2026-12-02T14:43:45.066683085Z"
     dependencies:
     - name: massbank-data
@@ -1934,4 +1969,4 @@ entries:
     urls:
     - https://github.com/MassBank/MassBank-charts/releases/download/massbank-submission-portal-0.1.0/massbank-submission-portal-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-12T21:34:28.819954302Z"
+generated: "2026-12-12T21:36:12.921325394Z"
