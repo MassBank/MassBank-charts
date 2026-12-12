@@ -1961,6 +1961,16 @@ entries:
   massbank-submission-portal:
   - apiVersion: v2
     appVersion: vm-integration-demo
+    created: "2026-12-12T23:33:20.425704804Z"
+    description: A Helm chart for the MassBank submission portal
+    digest: ab06bd56e714b0395d962b18d5b01bd7e22739f3371628ac7bb82cab42002a16
+    name: massbank-submission-portal
+    type: application
+    urls:
+    - https://github.com/MassBank/MassBank-charts/releases/download/massbank-submission-portal-0.1.1/massbank-submission-portal-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: vm-integration-demo
     created: "2026-12-12T21:34:28.819682435Z"
     description: A Helm chart for the MassBank submission portal
     digest: 565599bc994c3676771700ad1299a307d821625b2c086cb5caad603d2f12bda0
@@ -1969,4 +1979,4 @@ entries:
     urls:
     - https://github.com/MassBank/MassBank-charts/releases/download/massbank-submission-portal-0.1.0/massbank-submission-portal-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-12T21:36:12.921325394Z"
+generated: "2026-12-12T23:33:20.426026578Z"
