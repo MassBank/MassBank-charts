@@ -7,7 +7,6 @@ metadata:
 data:
   ROOT_PATH: "/{{ .Values.pathPrefix }}-submit"
   APP_BASE_URL: "https://{{ .Values.host }}/{{ .Values.pathPrefix }}-submit"
-  POST_LOGIN_REDIRECT: "/{{ .Values.pathPrefix }}/submit"
   HTTPS_ONLY: "true"
   RUNTIME_DIR: "/app/runtime"
   PR_TARGET_OWNER: "{{ .Values.github.prTargetOwner }}"

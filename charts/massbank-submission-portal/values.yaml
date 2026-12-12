@@ -2,8 +2,8 @@ replicaCount: 1
 
 # hostname of the host serving massbank
 host: "msbi.ipb-halle.de"
-# base path of the public url serving massbank; the portal is served at
-# /<pathPrefix>-submit and returns users to /<pathPrefix>/submit after login
+# base path of the public url serving massbank; the standalone portal is served at
+# /<pathPrefix>-submit and returns users there after login
 pathPrefix: "MassBank"
 
 # --- application secrets ------------------------------------------------------

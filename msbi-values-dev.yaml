@@ -166,3 +166,13 @@ massbank-dbtool:
               app.kubernetes.io/instance: *massbankReleaseName
               app.kubernetes.io/name: postgres
           topologyKey: kubernetes.io/hostname
+
+massbank-submission-portal:
+  enabled: true
+  host: *commonHost
+  pathPrefix: *commonPathPrefix
+  existingSecret: submission-portal-secrets
+  github:
+    prTargetOwner: meier-rene
+    prTargetRepo: MassBank-data
+    prTargetBaseBranch: dev

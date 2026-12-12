@@ -25,45 +25,21 @@ Some example values files can be found in the root of this repo.
 
 ## Submission portal
 
-The submission portal is available as a standalone chart and as an optional
-dependency of the `massbank` umbrella chart. The umbrella value
-`massbank-submission-portal.enabled` defaults to `false`; enable it explicitly in
-your local values file to install it alongside MassBank. The portal uses one
-replica with the `Recreate` deployment strategy because SQLite and uploaded files
-are stored on a single-writer runtime volume.
+Enable the standalone portal in the umbrella chart with
+`massbank-submission-portal.enabled: true`. Configure it using the
+[chart values](charts/massbank-submission-portal/values.yaml).
 
-The chart defaults to `ghcr.io/meier-rene/massbank-submission-portal:vm-integration-demo`.
-This branch tag is mutable, so the chart uses `image.pullPolicy: Always`; set
-`image.tag` in your values to select another tag.
+A pre-existing Secret must contain `github-client-id`, `github-client-secret`,
+`session-secret`, and `token-encryption-key`. Preserve the encryption key to retain
+access to stored tokens.
 
-After the chart is published, install it on its own with:
+For example, create a new Secret in `massbank-dev` (do not replace an existing one):
 
-```sh
-helm repo update massbank
-helm install massbank-submission-portal massbank/massbank-submission-portal \
-  --version 0.1.0 -n massbank -f portal-values.yaml
+```bash
+kubectl -n massbank-dev create secret generic submission-portal-secrets --from-literal=github-client-id='<github-client-id>' --from-literal=github-client-secret='<github-client-secret>' --from-literal=session-secret="$(openssl rand -hex 32)"   --from-literal=token-encryption-key="$(openssl rand -base64 32 | tr '+/' '-_')"
 ```
 
-For the umbrella chart, add this to the local values file and use the same portal
-settings under the `massbank-submission-portal` key:
-
-```yaml
-massbank-submission-portal:
-  enabled: true
-  existingSecret: submission-portal-secrets
-```
-
-The standalone chart expects a pre-created Secret containing `github-client-id`,
-`github-client-secret`, `session-secret`, and `token-encryption-key`. Set the portal's
-host, path prefix, GitHub pull-request target, image, and ingress/TLS values in your
-local values file; do not commit credentials.
-
-The runtime PVC stores the SQLite database, uploads, and working files. The chart
-retains this PVC when a release is uninstalled, but retention is not a backup. For a
-consistent backup, stop the portal before snapshotting or copying the entire runtime
-volume. Preserve the Secret (especially `token-encryption-key`) with the backup; restore
-the PVC and the same Secret before starting the portal again. Keep one portal replica
-and do not share its runtime volume with another release.
+Literal credentials can appear in shell history and process listings.
 
 ## Development Environment
 
