@@ -1923,4 +1923,15 @@ entries:
     urls:
     - https://github.com/MassBank/MassBank-charts/releases/download/massbank-similarity-api-0.1.0/massbank-similarity-api-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-02T14:43:45.066795313Z"
+  massbank-submission-portal:
+  - apiVersion: v2
+    appVersion: vm-integration-demo
+    created: "2026-12-12T21:34:28.819682435Z"
+    description: A Helm chart for the MassBank submission portal
+    digest: 565599bc994c3676771700ad1299a307d821625b2c086cb5caad603d2f12bda0
+    name: massbank-submission-portal
+    type: application
+    urls:
+    - https://github.com/MassBank/MassBank-charts/releases/download/massbank-submission-portal-0.1.0/massbank-submission-portal-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-12-12T21:34:28.819954302Z"
