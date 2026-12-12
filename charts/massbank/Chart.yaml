@@ -2,7 +2,7 @@ apiVersion: v2
 name: massbank
 description: A umbrella chart for MassBank
 type: application
-version: 0.1.26
+version: 0.1.27
 
 dependencies:
   - name: massbank-data
@@ -26,3 +26,7 @@ dependencies:
   - name: massbank-dbtool
     version: 2026.12.0
     repository: "https://massbank.github.io/MassBank-charts"
+  - name: massbank-submission-portal
+    version: 0.1.0
+    repository: "https://massbank.github.io/MassBank-charts"
+    condition: massbank-submission-portal.enabled
