@@ -1,0 +1,8 @@
+The MassBank submission portal is served at:
+  https://{{ .Values.host }}/{{ .Values.pathPrefix }}-submit/
+
+Secrets this release expects (create them before installing):
+  {{ .Values.existingSecret }}: github-client-id, github-client-secret, session-secret, token-encryption-key
+
+The SQLite database and uploads are stored in the persistent runtime volume.
+Back up this volume regularly. This chart supports exactly one replica.

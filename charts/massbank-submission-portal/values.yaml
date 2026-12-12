@@ -1,0 +1,89 @@
+replicaCount: 1
+
+# hostname of the host serving massbank
+host: "msbi.ipb-halle.de"
+# base path of the public url serving massbank; the portal is served at
+# /<pathPrefix>-submit and returns users to /<pathPrefix>/submit after login
+pathPrefix: "MassBank"
+
+# --- application secrets ------------------------------------------------------
+# existing secret with keys: github-client-id, github-client-secret,
+# session-secret, token-encryption-key
+existingSecret: "submission-portal-secrets"
+
+# --- pull requests --------------------------------------------------------------
+# repository that submissions are proposed to (and forked from)
+github:
+  prTargetOwner: "MassBank"
+  prTargetRepo: "MassBank-data"
+  prTargetBaseBranch: "main"
+
+# --- storage --------------------------------------------------------------------
+# SQLite database, uploads and git working copies (/app/runtime); back up this volume.
+persistence:
+  storageClass: ""
+  size: 5Gi
+
+image:
+  repository: ghcr.io/meier-rene/massbank-submission-portal
+  pullPolicy: Always
+  # defaults to the chart's appVersion
+  tag: ""
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  # the portal never talks to the Kubernetes API
+  automount: false
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels:
+  app: massbank-submission-portal
+
+podSecurityContext: {}
+securityContext: {}
+
+service:
+  type: ClusterIP
+  port: 8000
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "900"
+  hosts:
+    - host: "{{ .Values.host }}"
+      paths:
+        - path: "/{{ .Values.pathPrefix }}-submit"
+          pathType: Prefix
+  tls: []
+
+livenessProbe:
+  httpGet:
+    path: "/{{ .Values.pathPrefix }}-submit/about"
+    port: http
+  initialDelaySeconds: 30
+  periodSeconds: 60
+  timeoutSeconds: 10
+  failureThreshold: 6
+readinessProbe:
+  httpGet:
+    path: "/{{ .Values.pathPrefix }}-submit/about"
+    port: http
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  timeoutSeconds: 4
+  failureThreshold: 3
+
+resources: {}
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

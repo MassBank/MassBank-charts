@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "massbank-submission-portal.fullname" . }}
+  labels:
+    {{- include "massbank-submission-portal.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "massbank-submission-portal.selectorLabels" . | nindent 4 }}
